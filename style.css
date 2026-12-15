@@ -8,6 +8,7 @@
   --border: #e2e8f0;
   --success: #16a34a;
   --danger: #dc2626;
+  --accent: #7c3aed;
 }
 
 * {
@@ -173,6 +174,9 @@ button:active {
 .btn-heal { background: var(--success); }
 .btn-heal:hover { background: #15803d; }
 
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { background: #6d28d9; }
+
 .btn-secondary { background: #475569; }
 .btn-secondary:hover { background: #334155; }
 
@@ -237,6 +241,120 @@ button:active {
   font-size: 0.88rem;
   padding: 10px 12px;
   border-radius: 6px;
+}
+
+/* Список збережених об'єктів на сцені */
+.scene-hierarchy {
+  margin-top: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hierarchy-header {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-clear-list {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.btn-clear-list:hover {
+  background: rgba(220, 38, 38, 0.85);
+}
+
+.hierarchy-body {
+  padding: 14px 16px;
+}
+
+.empty-scene-msg {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.heroes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.hero-item-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-index {
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hero-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hero-item-hp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hp-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.mini-hp-bar {
+  width: 90px;
+  height: 10px;
+  background: #cbd5e1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mini-hp-fill {
+  height: 100%;
+  transition: width 0.25s ease;
 }
 
 .quiz-item {
