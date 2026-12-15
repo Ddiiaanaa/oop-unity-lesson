@@ -3,6 +3,15 @@ const heroInstance = {
   health: 100
 };
 
+// Масив у оперативній пам'яті (очищується при перезавантаженні сторінки)
+const savedHeroes = [];
+
+function getHpColor(hp) {
+  if (hp > 50) return "#16a34a";
+  if (hp > 25) return "#f59e0b";
+  return "#dc2626";
+}
+
 function renderHeroState(consoleMessage) {
   document.getElementById("stateName").textContent = `"${heroInstance.heroName}"`;
   document.getElementById("stateHp").textContent = heroInstance.health;
@@ -10,14 +19,7 @@ function renderHeroState(consoleMessage) {
 
   const hpFill = document.getElementById("hpFill");
   hpFill.style.width = `${heroInstance.health}%`;
-
-  if (heroInstance.health > 50) {
-    hpFill.style.backgroundColor = "#16a34a";
-  } else if (heroInstance.health > 25) {
-    hpFill.style.backgroundColor = "#f59e0b";
-  } else {
-    hpFill.style.backgroundColor = "#dc2626";
-  }
+  hpFill.style.backgroundColor = getHpColor(heroInstance.health);
 }
 
 function updateName() {
@@ -50,6 +52,80 @@ function resetHero() {
   heroInstance.health = 100;
   document.getElementById("nameInput").value = "Лицар Артур";
   renderHeroState(`new Hero() -> Створено новий екземпляр у пам’яті (health = 100).`);
+}
+
+function saveHeroToScene() {
+  const input = document.getElementById("nameInput");
+  const currentInputName = input.value.trim();
+  if (currentInputName) {
+    heroInstance.heroName = currentInputName;
+  }
+
+  // Зберігаємо копію стану об'єкта на момент додавання до списку
+  const heroSnapshot = {
+    id: savedHeroes.length + 1,
+    heroName: heroInstance.heroName,
+    health: heroInstance.health
+  };
+
+  savedHeroes.push(heroSnapshot);
+  renderSavedHeroes();
+  renderHeroState(
+    `Instantiate(Hero) -> Екземпляр #${heroSnapshot.id} "${heroSnapshot.heroName}" (health = ${heroSnapshot.health}) додано на сцену.`
+  );
+}
+
+function clearSavedHeroes() {
+  savedHeroes.length = 0;
+  renderSavedHeroes();
+  renderHeroState(`Сцену очищено: усі збережені екземпляри об’єктів видалено з пам’яті.`);
+}
+
+function renderSavedHeroes() {
+  const listEl = document.getElementById("heroesList");
+  const emptyMsgEl = document.getElementById("emptySceneMsg");
+  const countEl = document.getElementById("heroesCount");
+
+  countEl.textContent = savedHeroes.length;
+  listEl.innerHTML = "";
+
+  if (savedHeroes.length === 0) {
+    emptyMsgEl.style.display = "block";
+    return;
+  }
+
+  emptyMsgEl.style.display = "none";
+
+  savedHeroes.forEach((item, index) => {
+    const li = document.createElement("li");
+    li.className = "hero-list-item";
+
+    const color = getHpColor(item.health);
+
+    li.innerHTML = `
+      <div class="hero-item-info">
+        <span class="hero-index">Об’єкт #${index + 1}</span>
+        <strong>${escapeHtml(item.heroName)}</strong>
+        <code class="hero-meta">new Hero() { health = ${item.health} }</code>
+      </div>
+      <div class="hero-item-hp">
+        <span class="hp-badge" style="color: ${color}; border-color: ${color};">
+          ${item.health} / 100 HP
+        </span>
+        <div class="mini-hp-bar">
+          <div class="mini-hp-fill" style="width: ${item.health}%; background-color: ${color};"></div>
+        </div>
+      </div>
+    `;
+
+    listEl.appendChild(li);
+  });
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
 }
 
 function checkQuiz() {
