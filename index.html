@@ -21,21 +21,19 @@
       </p>
       <div class="grid-2">
         <div class="concept-box">
-          <h3>Клас (Class) — креслення</h3>
+          <h3>📐 Клас (Class) — креслення</h3>
           <p>Описує, які характеристики й дії матиме персонаж (файл <code>Hero.cs</code>). Сам по собі клас лише описує структуру, але ще не діє на сцені.</p>
         </div>
         <div class="concept-box">
-          <h3>Об’єкт (Object) — живий екземпляр</h3>
+          <h3>🎮 Об’єкт (Object) — живий екземпляр</h3>
           <p>Конкретний герой на ігровій сцені, створений за кресленням (наприклад, <em>Лицар Артур</em> зі 100 HP або <em>Лучниця Олена</em> зі 120 HP).</p>
         </div>
-      </div>
-      <div class="grid-2">
         <div class="concept-box">
-          <h3>Поля (Fields) — стан об’єкта</h3>
+          <h3>📊 Поля (Fields) — стан об’єкта</h3>
           <p>Внутрішні змінні, що зберігають дані про конкретного персонажа: <code>heroName</code> (ім’я), <code>health</code> (запас здоров’я).</p>
         </div>
         <div class="concept-box">
-          <h3>Методи (Methods) — поведінка</h3>
+          <h3>⚡ Методи (Methods) — поведінка</h3>
           <p>Алгоритмічні дії, які вміє виконувати об’єкт і які змінюють його стан: <code>TakeDamage()</code>, <code>Heal()</code>.</p>
         </div>
       </div>
@@ -72,18 +70,19 @@
 
     <section class="card">
       <h2>3. Інтерактивний симулятор-тренажер об’єкта</h2>
-      <p>Поекспериментуйте з живим екземпляром класу <code>Hero</code>: змінюйте значення поля <code>heroName</code> та викликайте методи <code>TakeDamage(25)</code> і <code>Heal(20)</code>, спостерігаючи за консоллю Unity.</p>
+      <p>Поекспериментуйте з живим екземпляром класу <code>Hero</code>: змінюйте поле <code>heroName</code>, викликайте методи <code>TakeDamage(25)</code> і <code>Heal(20)</code> та додавайте створені об’єкти на ігрову сцену, щоб побачити, як один клас породжує багато незалежних екземплярів.</p>
 
       <div class="sim-controls">
         <input type="text" id="nameInput" placeholder="Введіть ім'я героя" value="Лицар Артур" maxlength="25" />
         <button type="button" onclick="updateName()">Змінити поле heroName</button>
         <button type="button" class="btn-danger" onclick="callDamage()">TakeDamage(25)</button>
         <button type="button" class="btn-heal" onclick="callHeal()">Heal(20)</button>
+        <button type="button" class="btn-accent" onclick="saveHeroToScene()">➕ Додати героя на сцену</button>
         <button type="button" class="btn-secondary" onclick="resetHero()">new Hero() (Скинути)</button>
       </div>
 
       <div class="hero-inspector">
-        <div class="inspector-header">Unity Inspector — Екземпляр об’єкта <code>heroInstance</code></div>
+        <div class="inspector-header">Unity Inspector — Поточний екземпляр об’єкта <code>heroInstance</code></div>
         <div class="inspector-body">
           <div class="prop-row">
             <span>Поле <code>public string heroName</code>:</span>
@@ -99,6 +98,19 @@
           <div class="unity-console" id="unityConsole">
             [Unity Console]: Об’єкт класу Hero створено у пам’яті. Початковий стан: health = 100.
           </div>
+        </div>
+      </div>
+
+      <div class="scene-hierarchy">
+        <div class="hierarchy-header">
+          <span>Unity Hierarchy — Створені екземпляри об’єктів на сцені (<span id="heroesCount">0</span>)</span>
+          <button type="button" class="btn-clear-list" onclick="clearSavedHeroes()">Очистити сцену</button>
+        </div>
+        <div class="hierarchy-body">
+          <p class="empty-scene-msg" id="emptySceneMsg">
+            На сцені ще немає збережених героїв. Налаштуйте ім’я та HP вище і натисніть <strong>«➕ Додати героя на сцену»</strong>, щоб створити кілька незалежних об’єктів одного класу (дані зберігаються лише в оперативній пам’яті до оновлення сторінки).
+          </p>
+          <ul class="heroes-list" id="heroesList"></ul>
         </div>
       </div>
     </section>
