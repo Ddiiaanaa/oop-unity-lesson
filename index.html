@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООП у Unity: від креслення класу до живого героя</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero-banner">
+      <span class="badge">Інформатика • 9–10 класи • Практичний мікромодуль</span>
+      <h1>ООП у Unity: від креслення класу до живого героя</h1>
+      <p>Інтерактивний тренажер із основ об’єктно-орієнтованого програмування мовою C#</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Візуальна аналогія: як працює ООП в іграх?</h2>
+      <p>
+        Уявіть, що ви розробляєте гру в середовищі <strong>Unity</strong>. Замість того щоб програмувати кожного лицаря чи ворога з нуля, розробник створює один <strong>клас</strong> — універсальне креслення (скрипт).
+      </p>
+      <div class="grid-2">
+        <div class="concept-box">
+          <h3>📐 Клас (Class) — креслення</h3>
+          <p>Описує, які характеристики й дії матиме персонаж (файл <code>Hero.cs</code>). Сам по собі клас лише описує структуру, але ще не діє на сцені.</p>
+        </div>
+        <div class="concept-box">
+          <h3>🎮 Об’єкт (Object) — живий екземпляр</h3>
+          <p>Конкретний герой на ігровій сцені, створений за кресленням (наприклад, <em>Лицар Артур</em> зі 100 HP або <em>Лучниця Олена</em> зі 120 HP).</p>
+        </div>
+        <div class="concept-box">
+          <h3>📊 Поля (Fields) — стан об’єкта</h3>
+          <p>Внутрішні змінні, що зберігають дані про конкретного персонажа: <code>heroName</code> (ім’я), <code>health</code> (запас здоров’я).</p>
+        </div>
+        <div class="concept-box">
+          <h3>⚡ Методи (Methods) — поведінка</h3>
+          <p>Алгоритмічні дії, які вміє виконувати об’єкт і які змінюють його стан: <code>TakeDamage()</code>, <code>Heal()</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Приклад коду мовою C# для Unity</h2>
+      <p>Проаналізуйте, як описані вище поняття виглядають у реальному скрипті середовища Unity:</p>
+      <pre><code><span class="kw">using</span> UnityEngine;
+
+<span class="kw">public class</span> <span class="cls">Hero</span> : <span class="cls">MonoBehaviour</span> 
+{
+    <span class="cmt">// Поля (характеристики / стан екземпляра)</span>
+    <span class="kw">public string</span> heroName = <span class="str">"Лицар Артур"</span>;
+    <span class="kw">public int</span> health = <span class="num">100</span>;
+
+    <span class="cmt">// Метод: отримання шкоди</span>
+    <span class="kw">public void</span> <span class="mth">TakeDamage</span>(<span class="kw">int</span> damage) 
+    {
+        health -= damage;
+        <span class="kw">if</span> (health &lt; <span class="num">0</span>) health = <span class="num">0</span>;
+        Debug.Log(heroName + <span class="str">" отримав шкоду: "</span> + damage);
+    }
+
+    <span class="cmt">// Метод: відновлення здоров'я</span>
+    <span class="kw">public void</span> <span class="mth">Heal</span>(<span class="kw">int</span> amount) 
+    {
+        health += amount;
+        <span class="kw">if</span> (health &gt; <span class="num">100</span>) health = <span class="num">100</span>;
+        Debug.Log(heroName + <span class="str">" відновив сили: +"</span> + amount);
+    }
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Інтерактивний симулятор-тренажер об’єкта</h2>
+      <p>Поекспериментуйте з живим екземпляром класу <code>Hero</code>: змінюйте значення поля <code>heroName</code> та викликайте методи <code>TakeDamage(25)</code> і <code>Heal(20)</code>, спостерігаючи за консоллю Unity.</p>
+
+      <div class="sim-controls">
+        <input type="text" id="nameInput" placeholder="Введіть ім'я героя" value="Лицар Артур" maxlength="25" />
+        <button type="button" onclick="updateName()">Змінити поле heroName</button>
+        <button type="button" class="btn-danger" onclick="callDamage()">TakeDamage(25)</button>
+        <button type="button" class="btn-heal" onclick="callHeal()">Heal(20)</button>
+        <button type="button" class="btn-secondary" onclick="resetHero()">new Hero() (Скинути)</button>
+      </div>
+
+      <div class="hero-inspector">
+        <div class="inspector-header">Unity Inspector — Екземпляр об’єкта <code>heroInstance</code></div>
+        <div class="inspector-body">
+          <div class="prop-row">
+            <span>Поле <code>public string heroName</code>:</span>
+            <strong id="stateName">"Лицар Артур"</strong>
+          </div>
+          <div class="prop-row">
+            <span>Поле <code>public int health</code>:</span>
+            <strong><span id="stateHp">100</span> / 100 HP</strong>
+          </div>
+          <div class="hp-bar">
+            <div class="hp-fill" id="hpFill"></div>
+          </div>
+          <div class="unity-console" id="unityConsole">
+            [Unity Console]: Об’єкт класу Hero створено у пам’яті. Початковий стан: health = 100.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Самоперевірка із миттєвим зворотним зв’язком</h2>
+      <p>Оберіть правильний варіант у кожному завданні та натисніть кнопку перевірки, щоб отримати роз’яснення:</p>
+
+      <div class="quiz-item">
+        <p><strong>1. У грі на сцені одночасно діють 5 ворожих роботів, створених за одним скриптом <code>EnemyBot.cs</code>. Чим у термінах ООП є скрипт <code>EnemyBot</code>, а чим — кожен робот?</strong></p>
+        <label><input type="radio" name="q1" value="a" /> <code>EnemyBot</code> — це об’єкт, а роботи — це методи</label>
+        <label><input type="radio" name="q1" value="b" /> <code>EnemyBot</code> — це клас (креслення), а кожен робот — окремий об’єкт (екземпляр)</label>
+        <label><input type="radio" name="q1" value="c" /> І скрипт, і роботи є полями класу</label>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p><strong>2. До якого елемента класу належить рядок <code>public int health = 100;</code>?</strong></p>
+        <label><input type="radio" name="q2" value="a" /> До полів (властивостей), оскільки зберігає характеристику стану об’єкта</label>
+        <label><input type="radio" name="q2" value="b" /> До методів, оскільки виконує анімацію персонажа</label>
+        <label><input type="radio" name="q2" value="c" /> До бібліотек рушія Unity</label>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p><strong>3. Початкове значення поля <code>health</code> дорівнює 100. Яким буде його значення після послідовного виклику <code>hero.TakeDamage(25);</code> та ще раз <code>hero.TakeDamage(25);</code>?</strong></p>
+        <label><input type="radio" name="q3" value="a" /> 100, оскільки змінюється лише шаблон класу</label>
+        <label><input type="radio" name="q3" value="b" /> 50, оскільки кожен виклик методу зменшує поле health на 25</label>
+        <label><input type="radio" name="q3" value="c" /> 75, оскільки метод спрацьовує лише один раз</label>
+        <div class="feedback" id="fb3"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p><strong>4. На сцені створено два об’єкти класу <code>Hero</code>: <code>player1</code> та <code>player2</code>. Якщо <code>player1</code> отримав шкоду, чи зміниться здоров’я у <code>player2</code>?</strong></p>
+        <label><input type="radio" name="q4" value="a" /> Так, бо вони створені з одного скрипту</label>
+        <label><input type="radio" name="q4" value="b" /> Ні, кожен об’єкт зберігає власний незалежний стан полів у пам’яті</label>
+        <label><input type="radio" name="q4" value="c" /> Зміниться тільки якщо в них однакові імена</label>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <button type="button" class="btn-submit" onclick="checkQuiz()">Перевірити відповіді та отримати фідбек</button>
+      <div class="score-banner" id="scoreBanner"></div>
+    </section>
+
+    <footer>
+      Розробила: Федик Діана Михайлівна • Магістратура «Середня освіта (Інформатика)» • Карпатський національний університет імені Василя Стефаника
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
